@@ -9,7 +9,7 @@ Substantive beginner manual on building gentle, AI-assisted productivity systems
 - Chronic illness patients ("spoonies") and neurodivergent adults who need energy-aware planning
 - Beginners looking for local-first, privacy-respecting AI tools
 
-## Asyle Dynamics, LLC Credit
+## Asadle Dynamics, LLC Credit
 
 This project is brought to you by Asdale Dynamics, LLC (Indiana, formed Oct 2026). LLC focus: beginner-friendly AI education, books and guides, and practical tools that the LLC can publish or sell.
 

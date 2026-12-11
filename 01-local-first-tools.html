@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>01-local-first-tools</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1
+id="local-first-tool-setup-for-energy-aware-productivity">Local-First
+Tool Setup for Energy-Aware Productivity</h1>
+<p>This chapter covers the setup of local-first tools that respect your
+data privacy, work offline, and integrate with energy-aware scheduling
+systems. Unlike cloud-dependent productivity apps, local-first tools
+ensure your task data remains under your control regardless of internet
+connectivity, health flare-ups, or subscription changes.</p>
+<h2 id="why-local-first-matters-for-chronic-illnessadhd">Why Local-First
+Matters for Chronic Illness/ADHD</h2>
+<p>For people with chronic conditions, reliability is not a
+convenience—it’s a necessity. Local-first tools provide:</p>
+<h3 id="offline-accessibility">Offline Accessibility</h3>
+<p>During health events, flare-ups, or simply when Wi-Fi is unavailable,
+your productivity system must still function. Local-first tools: - Store
+all data locally on your device - Function without internet connectivity
+- Sync optionally and on your terms, not automatically - Avoid the
+frustration of being locked out of your own task data</p>
+<h3 id="data-sovereignty">Data Sovereignty</h3>
+<p>Your cognitive energy and health data deserve protection: - No
+third-party access: Your task lists, energy logs, and planning data
+remain on your devices - Exportability: You can back up, migrate, or
+archive your data at any time - No vendor lock-in: Switch tools or
+platforms without losing history - Privacy protection: Sensitive health
+and productivity information isn’t sent to corporate servers</p>
+<h3 id="predictable-performance">Predictable Performance</h3>
+<p>Local tools often have simpler, more predictable interfaces: - No
+loading spinners waiting on API responses - Consistent behavior
+regardless of internet speed - No unexpected changes from remote service
+updates - Faster task capture when you have a brief energy window</p>
+<h2 id="recommended-local-first-tool-stack">Recommended Local-First Tool
+Stack</h2>
+<p>The following tools are recommended for building a complete,
+energy-aware productivity system. Each tool is selected for local-first
+capability, low resource requirements, and suitability for chronic
+illness/ADHD use.</p>
+<h3 id="core-task-management">Core Task Management</h3>
+<p><strong>TaskBook</strong> (or alternative flat-file task managers) -
+Single-file JSON storage for portability - No database setup required -
+Works in terminal or GUI mode - Energy-efficient: minimal startup time,
+no background processes</p>
+<p><strong>Emacs org-mode</strong> (with local file storage) - Extremely
+powerful task and project management - Built-in clocking, planning, and
+review features - Can run completely offline - Steep learning curve but
+extensive customization</p>
+<p><strong>Tana</strong> (with local storage mode) - Modern task manager
+with AI assistance - Supports local file storage - Energy-aware features
+under development - Active community and frequent updates</p>
+<h3 id="energy-tracking-integration">Energy Tracking Integration</h3>
+<p><strong>Custom energy logging script</strong> (bash/python) - Simple
+script to log daily energy levels (1-10 scale) - Appends to a local JSON
+or CSV file - Can be integrated with task prioritization - No accounts,
+no servers, complete privacy</p>
+<p><strong>Lokalise-like local databases</strong> (SQLite-based tools) -
+SQLite files stored in your project directory - Queriable with standard
+SQL - Built into many operating systems - Excellent for energy-aware
+scheduling data</p>
+<h3 id="ai-assistance-optional-fully-local">AI Assistance (Optional,
+Fully Local)</h3>
+<p><strong>Ollama</strong> with open-source models - Run LLMs locally on
+your machine - No API keys or external service dependencies - Can assist
+with task breakdown, summarization, and planning - Requires sufficient
+hardware (4GB+ RAM minimum, 8GB+ recommended)</p>
+<p><strong>Text-generation-webui</strong> (also known as oobabooga) -
+Web interface for local LLMs - Supports multiple model formats - Can be
+used for AI-assisted task planning - Runs completely offline once set
+up</p>
+<h3 id="configuration-and-templates">Configuration and Templates</h3>
+<p><strong>Dotfile templates</strong> for your chosen tools -
+Pre-configured settings for energy-aware workflows - Reusable across
+projects and setups - Version-controlled for reproducibility - Shared
+within this manual’s repository</p>
+<h2 id="step-by-step-setting-up-your-local-first-stack">Step-by-Step:
+Setting Up Your Local-First Stack</h2>
+<p>Follow these steps to establish a functional local-first productivity
+environment. Adapt based on your technical comfort level and
+hardware.</p>
+<h3 id="step-1-assess-your-hardware-and-needs">Step 1: Assess Your
+Hardware and Needs</h3>
+<p>Before installing tools, evaluate what you have available: - Minimum:
+4GB RAM, 10GB free disk space, any modern OS - Recommended: 8GB+ RAM,
+SSD storage, Linux/macOS for best local-tool support - Energy
+consideration: Tools should not consume excessive RAM or CPU when
+idle</p>
+<h3 id="step-2-install-core-tools">Step 2: Install Core Tools</h3>
+<p>Choose one task manager and one energy logging method:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: Installing TaskBook (hypothetical)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Check your package manager or visit taskbook.com</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># On macOS with Homebrew:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install taskbook</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Or on Debian/Ubuntu:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install taskbook</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify installation:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">taskbook</span> <span class="at">--version</span></span></code></pre></div>
+<p>For energy logging, create a simple script:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># energy-logger.sh - Simple energy level logger</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage: ./energy-logger.sh 7  # logs energy level 7 for today</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">ENERGY_LEVEL</span><span class="op">=</span><span class="va">$1</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="va">TIMESTAMP</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> +<span class="st">&quot;%Y-%m-%d&quot;</span><span class="va">)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="va">LOG_FILE</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/productivity/energy-log.json&quot;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/productivity&quot;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-f</span> <span class="st">&quot;</span><span class="va">$LOG_FILE</span><span class="st">&quot;</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Append new entry</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="va">ENTRY</span><span class="op">=</span><span class="st">&quot;{</span><span class="dt">\&quot;</span><span class="st">date</span><span class="dt">\&quot;</span><span class="st">: </span><span class="dt">\&quot;</span><span class="va">$TIMESTAMP</span><span class="dt">\&quot;</span><span class="st">, </span><span class="dt">\&quot;</span><span class="st">energy_level</span><span class="dt">\&quot;</span><span class="st">: </span><span class="va">$ENERGY_LEVEL</span><span class="st">}&quot;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Simple append (in production, use jq or python for proper JSON)</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="va">$ENTRY</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$LOG_FILE</span><span class="st">&quot;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Create new file with first entry</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&#39;[]&#39;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$LOG_FILE</span><span class="st">&quot;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;{</span><span class="dt">\&quot;</span><span class="st">date</span><span class="dt">\&quot;</span><span class="st">: </span><span class="dt">\&quot;</span><span class="va">$TIMESTAMP</span><span class="dt">\&quot;</span><span class="st">, </span><span class="dt">\&quot;</span><span class="st">energy_level</span><span class="dt">\&quot;</span><span class="st">: </span><span class="va">$ENERGY_LEVEL</span><span class="st">}&quot;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$LOG_FILE</span><span class="st">&quot;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;Energy level </span><span class="va">$ENERGY_LEVEL</span><span class="st"> logged for </span><span class="va">$TIMESTAMP</span><span class="st">&quot;</span></span></code></pre></div>
+<p>Make it executable:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x ~/bin/energy-logger.sh</span></code></pre></div>
+<h3 id="step-3-configure-energy-aware-prioritization">Step 3: Configure
+Energy-Aware Prioritization</h3>
+<p>Create a simple prioritization script that considers both task
+urgency and current energy level:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># energy-prioritizer.py - Prioritize tasks based on energy level</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_energy_level():</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Load today&#39;s energy level from log file.&quot;&quot;&quot;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    log_file <span class="op">=</span> os.path.expanduser(<span class="st">&quot;~/.local/productivity/energy-log.json&quot;</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="bu">open</span>(log_file, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> json.load(f)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Get most recent entry</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        entries <span class="op">=</span> data <span class="cf">if</span> <span class="bu">isinstance</span>(data, <span class="bu">list</span>) <span class="cf">else</span> [data]</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> entries:</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>            latest <span class="op">=</span> <span class="bu">max</span>(entries, key<span class="op">=</span><span class="kw">lambda</span> x: x.get(<span class="st">&#39;date&#39;</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> latest.get(<span class="st">&#39;energy_level&#39;</span>, <span class="dv">5</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">FileNotFoundError</span>, json.JSONDecodeError, <span class="pp">KeyError</span>):</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">5</span>  <span class="co"># Default medium energy</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_tasks():</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Load tasks from TaskBook or similar.&quot;&quot;&quot;</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># This would integrate with your task manager</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># For now, return empty list</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> []</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prioritize(tasks, energy_level):</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Sort tasks by energy requirement vs available energy.&quot;&quot;&quot;</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> energy_level <span class="op">&gt;=</span> <span class="dv">8</span>:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        <span class="co"># High energy: tackle complex tasks</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">sorted</span>(tasks, key<span class="op">=</span><span class="kw">lambda</span> t: t.get(<span class="st">&#39;urgency&#39;</span>, <span class="dv">0</span>), reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> energy_level <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Medium energy: moderate tasks only</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [t <span class="cf">for</span> t <span class="kw">in</span> tasks <span class="cf">if</span> t.get(<span class="st">&#39;energy_required&#39;</span>, <span class="dv">3</span>) <span class="op">&lt;=</span> <span class="dv">3</span>]</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Low energy: minimal tasks, focus on essentials only</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [t <span class="cf">for</span> t <span class="kw">in</span> tasks <span class="cf">if</span> t.get(<span class="st">&#39;energy_required&#39;</span>, <span class="dv">5</span>) <span class="op">&lt;=</span> <span class="dv">2</span>]</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    energy <span class="op">=</span> load_energy_level()</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    tasks <span class="op">=</span> load_tasks()</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    prioritized <span class="op">=</span> prioritize(tasks, energy)</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Energy level: </span><span class="sc">{</span>energy<span class="sc">}</span><span class="ss">/10&quot;</span>)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Priority tasks (</span><span class="sc">{</span><span class="bu">len</span>(prioritized)<span class="sc">}</span><span class="ss"> recommended):&quot;</span>)</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, task <span class="kw">in</span> <span class="bu">enumerate</span>(prioritized[:<span class="dv">5</span>], <span class="dv">1</span>):</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">. </span><span class="sc">{</span>task<span class="sc">.</span>get(<span class="st">&#39;description&#39;</span>, <span class="st">&#39;Unnamed task&#39;</span>)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(prioritized) <span class="op">&lt;</span> <span class="bu">len</span>(tasks):</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Note: </span><span class="sc">{</span><span class="bu">len</span>(tasks) <span class="op">-</span> <span class="bu">len</span>(prioritized)<span class="sc">}</span><span class="ss"> tasks deferred to higher-energy day.&quot;</span>)</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<h3 id="step-4-set-up-optional-local-llm-ollama">Step 4: Set Up Optional
+Local LLM (Ollama)</h3>
+<p>If you want AI-assisted task breakdown and planning:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install Ollama</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.com/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull a small, efficient model</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:mini</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify it works</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run phi3:mini <span class="st">&quot;List 3 gentle productivity tips for low-energy days&quot;</span></span></code></pre></div>
+<p>Test your local LLM:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run phi3:mini <span class="st">&quot;Help me prioritize these 5 tasks given I have low energy today&quot;</span></span></code></pre></div>
+<h3 id="step-5-create-your-configuration-templates">Step 5: Create Your
+Configuration Templates</h3>
+<p>Set up project-specific configurations:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create your productivity directory structure</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/productivity/<span class="dt">{daily</span><span class="op">,</span><span class="dt">weekly</span><span class="op">,</span><span class="dt">projects</span><span class="op">,</span><span class="dt">reference}</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a daily planning template</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> ~/productivity/daily/template.md <span class="op">&lt;&lt; &#39;EOF&#39;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="st"># Daily Plan - {date}</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="st">## Energy Level (1-10): ______</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="st">## Essential Tasks (3 max):</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="st">1. [ ] [Task description] - Energy required: [1-3]</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="st">2. [ ] [Task description] - Energy required: [1-3]</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="st">3. [ ] [Task description] - Energy required: [1-3]</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="st">## If Energy Permits (stretch goals):</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="st">- [ ] Optional task 1</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="st">- [ ] Optional task 2</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="st">## Evening Review:</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="st">- What did I complete today?</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="st">- What energy level did I have?</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="st">- What adjust for tomorrow?</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<h2 id="energy-aware-patterns-and-anti-patterns">Energy-Aware Patterns
+and Anti-Patterns</h2>
+<h3 id="helpful-patterns">Helpful Patterns</h3>
+<ul>
+<li><strong>Task triage by energy</strong>: Before looking at your task
+list, check your energy level. Only select tasks that match your current
+capacity.</li>
+<li><strong>Defining “done” conservatively</strong>: On a scale of 1-10,
+if you’re at 3, completing one gentle task is a victory, not a
+failure.</li>
+<li><strong>Energy debt tracking</strong>: Note when you’ve exceeded
+your energy capacity, without shame. This data informs future
+planning.</li>
+<li><strong>Rest as a productive act</strong>: Explicitly scheduling
+rest/recovery is not “wasting time” — it’s energy management.</li>
+</ul>
+<h3 id="common-anti-patterns">Common Anti-Patterns</h3>
+<ul>
+<li><strong>Carrying over perpetual incomplete tasks</strong>: If a task
+remains undone after 3+ days, it may not be the right task for your
+current energy structure — reconsider, not retry.</li>
+<li><strong>Energy masking</strong>: Using caffeine or stimulants to
+“power through” and then crashing harder. Track these patterns
+honestly.</li>
+<li><strong>Comparing to neurotypical productivity norms</strong>: Your
+energy baseline is different. Systems adapted from general productivity
+advice may need significant modification.</li>
+<li><strong>All-or-nothing thinking</strong>: “If I can’t do everything,
+what’s the point?” — This manual’s approach values tiny completions
+highly.</li>
+</ul>
+<h2 id="troubleshooting-common-issues">Troubleshooting Common
+Issues</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools won’t start without internet</td>
+<td>Check for offline-first alternatives; ensure data files are
+local</td>
+</tr>
+<tr>
+<td>Energy logging feels like another chore</td>
+<td>Simplify to one question per day; use voice memo if typing is
+difficult</td>
+</tr>
+<tr>
+<td>Prioritization script produces too many/few tasks</td>
+<td>Adjust energy_required thresholds in the script to match your
+reality</td>
+</tr>
+<tr>
+<td>Local LLM responses are too slow</td>
+<td>Use smaller model variants (phi3:mini, gemma:2b); don’t run on
+hardware below requirements</td>
+</tr>
+<tr>
+<td>Feeling overwhelmed by setup</td>
+<td>Start with just a task list and energy log. Add tools incrementally
+over weeks.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-steps-and-integration">Next Steps and Integration</h2>
+<p>Now that your local-first tools are set up, you’re ready to integrate
+energy-aware scheduling. The next chapter covers the fundamentals of
+energy-aware scheduling systems that work with (not against) fluctuating
+capacity.</p>
+<p><strong>Quick start checklist:</strong> - [ ] Installed at least one
+local-first task manager - [ ] Created energy logging habit (even
+once-daily is a win) - [ ] Set up basic prioritization considering
+energy levels - [ ] Tested that tools work offline - [ ] Created at
+least one configuration template</p>
+</body>
+</html>

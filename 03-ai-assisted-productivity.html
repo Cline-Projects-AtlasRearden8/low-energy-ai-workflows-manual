@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03-ai-assisted-productivity</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="ai-assisted-productivity-local-llms-and-agents">AI-Assisted
+Productivity: Local LLMs and Agents</h1>
+<p>This chapter covers setting up local AI assistance for productivity
+systems that respect your energy, privacy, and need for offline
+functionality. Unlike cloud-based AI services, local LLMs run entirely
+on your machine — no API keys, no data leaving your device, and no
+dependence on internet connectivity.</p>
+<h2 id="why-local-ai-for-productivity">Why Local AI for
+Productivity?</h2>
+<p>For people with chronic illness and ADHD, AI can be a helpful
+productivity multiplier — but only if it doesn’t introduce new
+dependencies, privacy concerns, or accessibility barriers. Local AI
+addresses these concerns:</p>
+<h3 id="privacy-and-data-sovereignty">Privacy and Data Sovereignty</h3>
+<ul>
+<li>Your task descriptions, energy logs, and personal thoughts never
+leave your device</li>
+<li>No corporate APIs logging your productivity patterns</li>
+<li>No risk of sensitive health information being exposed through query
+patterns</li>
+<li>Compliant with personal data preferences without extra effort</li>
+</ul>
+<h3 id="offline-functionality">Offline Functionality</h3>
+<ul>
+<li>AI assistance works during internet outages</li>
+<li>Functions during health flare-ups when connectivity may be
+unreliable</li>
+<li>No subscription requirements or API quota concerns</li>
+<li>Available anytime, regardless of external circumstances</li>
+</ul>
+<h3 id="customization-for-your-specific-needs">Customization for Your
+Specific Needs</h3>
+<ul>
+<li>Local LLMs can be tailored to your productivity language and
+patterns</li>
+<li>No “one-size-fits-all” prompts that don’t match your experience</li>
+<li>Can be trained on your own data (energy logs, successful patterns,
+etc.)</li>
+<li>Prompt engineering adapts to your unique cognitive style</li>
+</ul>
+<h3 id="cost-predictability">Cost Predictability</h3>
+<ul>
+<li>One-time hardware cost; no per-token fees</li>
+<li>Runs on existing hardware (4GB RAM minimum, 8GB+ recommended)</li>
+<li>No surprise API bills from lengthy conversations</li>
+<li>Free model updates and community improvements</li>
+</ul>
+<h2 id="hardware-and-software-requirements">Hardware and Software
+Requirements</h2>
+<p>Before setting up local AI, assess your hardware situation.</p>
+<h3 id="minimum-requirements">Minimum Requirements</h3>
+<ul>
+<li><strong>4GB RAM</strong> (minimum to run a small LLM)</li>
+<li><strong>10GB disk space</strong> for model files and tools</li>
+<li><strong>Modern CPU</strong> with AVX2 support (recent
+Intel/AMD)</li>
+<li><strong>Linux, macOS, or Windows 10+</strong> operating system</li>
+<li><strong>Internet connection</strong> only for initial model
+download</li>
+</ul>
+<h3 id="recommended-requirements">Recommended Requirements</h3>
+<ul>
+<li><strong>8GB+ RAM</strong> (comfortable for most productivity
+tasks)</li>
+<li><strong>16GB RAM</strong> if running other tools alongside</li>
+<li><strong>SSD storage</strong> for faster model loading</li>
+<li>** GPU optional** but highly recommended for better performance
+(8GB+ VRAM)</li>
+</ul>
+<h3 id="model-size-guidelines">Model Size Guidelines</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model Size</th>
+<th>VRAM Required</th>
+<th>Context Length</th>
+<th>Good For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phi3:mini (3.8B)</td>
+<td>2GB</td>
+<td>4K tokens</td>
+<td>Quick questions, task breakdown, summarization</td>
+</tr>
+<tr>
+<td>phi3:medium (7B)</td>
+<td>3.5GB</td>
+<td>4K tokens</td>
+<td>More complex planning, code assistance</td>
+</tr>
+<tr>
+<td>gemma:2b</td>
+<td>2GB</td>
+<td>8K tokens</td>
+<td>Extended conversations, detailed analysis</td>
+</tr>
+<tr>
+<td>gemma:7b</td>
+<td>5GB</td>
+<td>8K tokens</td>
+<td>Complex reasoning, multi-step planning</td>
+</tr>
+<tr>
+<td>llama3.2:3b</td>
+<td>2GB</td>
+<td>8K tokens</td>
+<td>Balanced capability and resource usage</td>
+</tr>
+<tr>
+<td>llama3.2:1b</td>
+<td>1GB</td>
+<td>8K tokens</td>
+<td>Very low-resource setup, basic assistance</td>
+</tr>
+</tbody>
+</table>
+<h2 id="installing-ollama-for-local-llm-management">Installing Ollama
+for Local LLM Management</h2>
+<p>Ollama is the simplest way to install, manage, and run local LLMs. It
+provides a unified interface for different models.</p>
+<h3 id="installation">Installation</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ollama</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Linux (Ubuntu/Debian)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.com/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Download from https://ollama.com/download and run the installer</span></span></code></pre></div>
+<h3 id="pulling-a-productivity-focused-model">Pulling a
+Productivity-Focused Model</h3>
+<p>Choose a model based on your hardware and needs:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For most users with 8GB RAM: a 3B-parameter model</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:mini</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># For more capability with 16GB RAM: </span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:medium</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># For low-resource setups:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull gemma:2b</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify installation</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<h3 id="testing-your-llm">Testing Your LLM</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick test</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run phi3:mini <span class="st">&quot;List 3 productivity tips for low-energy days&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># More detailed test</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run phi3:mini <span class="op">&lt;&lt;&#39;EOF&#39;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">I have these 5 tasks today with energy levels:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">1. Email response (energy 3)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">2. Doctor appointment (energy 5)  </span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="st">3. Grocery shopping (energy 4)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="st">4. Submit project report (energy 8)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="st">5. Phone call (energy 3)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="st">Given energy level 5, which should I prioritize?</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<h2 id="productivity-prompts-and-templates">Productivity Prompts and
+Templates</h2>
+<p>Here are ready-to-use prompts for common productivity scenarios. Save
+these in a local file for easy access.</p>
+<h3 id="task-breakdown-prompt">Task Breakdown Prompt</h3>
+<p>Save as <code>~/productivity/prompts/task-breakdown.txt</code>:</p>
+<pre><code>I have a large task that feels overwhelming: [DESCRIBE THE TASK]
+
+Given my current energy level of [X]/10, please break this down into the smallest possible sub-tasks. For each sub-task:
+1. Give a clear, actionable description
+2. Estimate the energy requirement (1-10 scale)
+3. Indicate expected time commitment (realistic, not optimistic)
+4. Mark the first sub-task as &quot;NEXT ACTION&quot; — the absolute minimum I can do
+
+Focus on making the first sub-task take less than 5 minutes and require energy [X-2 or lower].
+
+Return the results in markdown format with a clear &quot;NEXT ACTION&quot; item highlighted.</code></pre>
+<p>Use it:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run phi3:mini <span class="op">&lt;</span> ~//productivity/prompts/task-breakdown.txt</span></code></pre></div>
+<h3 id="energy-aware-daily-planning-prompt">Energy-Aware Daily Planning
+Prompt</h3>
+<p>Save as <code>~/productivity/pplans/daily-plan.txt</code>:</p>
+<pre><code>Current energy level: [X]/10 (estimated using [method])
+
+Pending tasks with energy requirements:
+[LIST TASKS WITH ENERGY ESTIMATES]
+
+Please do the following:
+1. Filter tasks to only those with energy_required &lt;= X
+2. From the remaining tasks, select exactly 3 essential tasks for today (the &quot;must-do&quot; list)
+3. Order them by estimated time, shortest first
+4. If energy permits after essentials, suggest 1-2 stretch tasks
+5. Provide an evening reflection prompt based on today&#39;s energy and completions
+
+Return in markdown format with clear sections: ESSENTIAL TODAY, STRETCH OPTIONS, EVENING REFLECTION.</code></pre>
+<h3 id="ai-enhanced-energy-journal-prompt">AI-Enhanced Energy Journal
+Prompt</h3>
+<p>Save as <code>~/productivity/prompts/energy-journal.txt</code>:</p>
+<pre><code>Today&#39;s date: [DATE]
+Energy level today: [X]/10
+How I estimated this: [physical symptoms, scale, etc.]
+
+Tasks completed today:
+- [TASK 1]
+- [TASK 2]
+- [TASK 3]
+
+Tasks deferred today:
+- [TASK 1]
+- [TASK 2]
+
+Energy events noted:
+- [When energy dipped/spiked and why I think it happened]
+- [What helped restore energy, if anything]
+- [What drained energy unexpectedly]
+
+Mood/emotional state: [brief description]
+
+For tomorrow, given similar conditions:
+- My realistic essential task target: [1-3 tasks]
+- Energy recovery plan if I crash: [what I&#39;ll do]
+- One thing I&#39;ll do differently to support my energy: [ ]
+
+Please provide a brief analysis of patterns and suggestions for tomorrow&#39;s essential task list, keeping it to 3 items maximum.</code></pre>
+<h2 id="building-ai-agents-for-energy-aware-tasks">Building AI Agents
+for Energy-Aware Tasks</h2>
+<p>Beyond simple LLM calls, you can create simple AI agents that help
+with energy-aware productivity. These can be scripts that wrap your
+local LLM with specific productivity logic.</p>
+<h3 id="simple-energy-aware-task-agent-python">Simple Energy-Aware Task
+Agent (Python)</h3>
+<p>Create <code>~/productivity/agents/task-agent.py</code>:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;Simple energy-aware task agent using local LLM.&quot;&quot;&quot;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> query_local_llm(prompt, model<span class="op">=</span><span class="st">&quot;phi3:mini&quot;</span>):</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Query a local LLM via Ollama.&quot;&quot;&quot;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> subprocess.run(</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        [<span class="st">&quot;ollama&quot;</span>, <span class="st">&quot;run&quot;</span>, model],</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">input</span><span class="op">=</span>prompt,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        capture_output<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        text<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        timeout<span class="op">=</span><span class="dv">30</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result.stdout</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_energy_level():</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Load today&#39;s energy level.&quot;&quot;&quot;</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    log_file <span class="op">=</span> Path.home() <span class="op">/</span> <span class="st">&quot;.local/productivity/energy-log.json&quot;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="bu">open</span>(log_file, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> json.load(f)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>        entries <span class="op">=</span> data <span class="cf">if</span> <span class="bu">isinstance</span>(data, <span class="bu">list</span>) <span class="cf">else</span> [data]</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> entries:</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>            latest <span class="op">=</span> <span class="bu">max</span>(entries, key<span class="op">=</span><span class="kw">lambda</span> x: x.get(<span class="st">&#39;date&#39;</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> latest.get(<span class="st">&#39;energy_level&#39;</span>, <span class="dv">5</span>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">FileNotFoundError</span>, json.JSONDecodeError, <span class="pp">KeyError</span>):</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">5</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_tasks():</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Load tasks from TaskBook or JSON file.&quot;&quot;&quot;</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    tasks_file <span class="op">=</span> Path.home() <span class="op">/</span> <span class="st">&quot;productivity/tasks.json&quot;</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="bu">open</span>(tasks_file, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> json.load(f)</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">FileNotFoundError</span>, json.JSONDecodeError):</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_prioritized_tasks(prioritized):</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Save prioritized tasks to file.&quot;&quot;&quot;</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>    output_file <span class="op">=</span> Path.home() <span class="op">/</span> <span class="st">&quot;productivity/prioritized-today.json&quot;</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(output_file, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>        json.dump(prioritized, f, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>    energy <span class="op">=</span> load_energy_level()</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>    tasks <span class="op">=</span> load_tasks()</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Build prompt for LLM</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>    tasks_summary <span class="op">=</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join([</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;- </span><span class="sc">{</span>t<span class="sc">.</span>get(<span class="st">&#39;description&#39;</span>, <span class="st">&#39;Unnamed&#39;</span>)<span class="sc">}</span><span class="ss">: energy </span><span class="sc">{</span>t<span class="sc">.</span>get(<span class="st">&#39;energy_required&#39;</span>, <span class="dv">5</span>)<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> t <span class="kw">in</span> tasks</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>    ])</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>    prompt <span class="op">=</span> <span class="ss">f&quot;&quot;&quot;Current energy level: </span><span class="sc">{</span>energy<span class="sc">}</span><span class="ss">/10</span></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a><span class="ss">Tasks pending:</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>tasks_summary<span class="sc">}</span></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="ss">Please:</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a><span class="ss">1. Filter to only tasks with energy_required &lt;= </span><span class="sc">{</span>energy<span class="sc">}</span></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="ss">2. Select the top 3 essential tasks for today</span></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="ss">3. Order them by estimated time (shortest first)</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="ss">4. For each task, provide a brief rationale given the energy constraint</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="ss">5. Output in markdown format with sections: ESSENTIAL_1, ESSENTIAL_2, ESSENTIAL_3, RATIONALE</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="ss">Keep selections to exactly 3 tasks maximum, even if more fit the energy budget.&quot;&quot;&quot;</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>    response <span class="op">=</span> query_local_llm(prompt)</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Save the result</span></span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>    prioritized <span class="op">=</span> {<span class="st">&quot;energy_level&quot;</span>: energy, <span class="st">&quot;tasks&quot;</span>: [], <span class="st">&quot;response&quot;</span>: response}</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>    save_prioritized_tasks(prioritized)</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(response)</span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">--- Prioritized tasks saved to </span><span class="sc">{</span>output_file<span class="sc">}</span><span class="ss"> ---&quot;</span>)</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<p>Make it executable:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x ~/productivity/agents/task-agent.py</span></code></pre></div>
+<p>Run it:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/productivity/agents/task-agent.py</span></span></code></pre></div>
+<h3 id="energy-logging-agent">Energy Logging Agent</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;Simple energy logging agent.&quot;&quot;&quot;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Log today&#39;s energy level.&quot;&quot;&quot;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Usage: energy-agent.py &lt;level&gt;  # level 1-10&quot;</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        sys.exit(<span class="dv">1</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        level <span class="op">=</span> <span class="bu">int</span>(sys.argv[<span class="dv">1</span>])</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> level <span class="op">&lt;</span> <span class="dv">1</span> <span class="kw">or</span> level <span class="op">&gt;</span> <span class="dv">10</span>:</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">&quot;Energy level must be 1-10&quot;</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>            sys.exit(<span class="dv">1</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Please provide a number 1-10&quot;</span>)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        sys.exit(<span class="dv">1</span>)</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    log_file <span class="op">=</span> Path.home() <span class="op">/</span> <span class="st">&quot;.local/productivity/energy-log.json&quot;</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    timestamp <span class="op">=</span> datetime.now().strftime(<span class="st">&quot;%Y-%m-</span><span class="sc">%d</span><span class="st">&quot;</span>)</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>    entry <span class="op">=</span> {<span class="st">&quot;date&quot;</span>: timestamp, <span class="st">&quot;energy_level&quot;</span>: level}</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create directory if needed</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    log_file.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Append or create</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> log_file.exists():</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="bu">open</span>(log_file, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> json.load(f)</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">isinstance</span>(data, <span class="bu">list</span>):</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>            data.append(entry)</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> [data, entry]</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> [entry]</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(log_file, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>        json.dump(data, f, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Energy level </span><span class="sc">{</span>level<span class="sc">}</span><span class="ss"> logged for </span><span class="sc">{</span>timestamp<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<h2 id="integrating-ai-with-your-energy-aware-system">Integrating AI
+with Your Energy-Aware System</h2>
+<p>The real power comes from combining local AI with your energy-aware
+scheduling. Here are integration patterns:</p>
+<h3 id="pattern-1-morning-planning-routine">Pattern 1: Morning Planning
+Routine</h3>
+<pre><code>1. Run energy logger (or estimate energy level)
+2. Run task prioritization agent with current energy level
+3. Review and adjust the suggested essential tasks
+4. Write daily plan in your preferred format
+5. Day begins with 1-3 clearly selected tasks</code></pre>
+<h3 id="pattern-2-mid-day-check-in">Pattern 2: Mid-Day Check-In</h3>
+<pre><code>1. Rate current energy level (1-10)
+2. Ask LLM: &quot;Given energy level X and these 3 tasks started, what&#39;s my likely energy at 4 PM?&quot;
+3. Adjust remaining tasks accordingly
+4. Plan rest/recovery if needed</code></pre>
+<h3 id="pattern-3-evening-reflection">Pattern 3: Evening Reflection</h3>
+<pre><code>1. Log today&#39;s actual energy level and completed tasks
+2. Ask LLM: &quot;Given energy level X completed tasks Y, what patterns emerge?&quot;
+3. Update energy log with actual vs. estimated
+4. Note strategies that worked/didn&#39;t work
+5. Inform tomorrow&#39;s energy estimation calibration</code></pre>
+<h2 id="troubleshooting-local-ai-setup">Troubleshooting Local AI
+Setup</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ollama not found on PATH</td>
+<td>Reinstall Ollama; ensure it’s in your PATH; restart terminal</td>
+</tr>
+<tr>
+<td>Model download stalls</td>
+<td>Check internet connection; try smaller model; check disk space</td>
+</tr>
+<tr>
+<td>LLM responses too slow</td>
+<td>Use smaller model (phi3:mini, gemma:2b); ensure sufficient RAM;
+close other apps</td>
+</tr>
+<tr>
+<td>“Server error: connection refused”</td>
+<td>Ensure Ollama is running: <code>ollama serve</code>; check firewall
+settings</td>
+</tr>
+<tr>
+<td>Model won’t run on your hardware</td>
+<td>Use the smallest model (phi3:mini, gemma:1b); consider cloud API as
+temporary fallback</td>
+</tr>
+<tr>
+<td>Output format not as expected</td>
+<td>Refine prompt with more specific instructions; use markdown format
+requests</td>
+</tr>
+<tr>
+<td>Forgetting to log energy level</td>
+<td>Set phone reminder; place log script in visible location; pair with
+existing habit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="privacy-and-safety-checklist">Privacy and Safety Checklist</h2>
+<p>Before using local AI for productivity, verify:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />All LLM interactions stay on your
+device (no API calls)</label></li>
+<li><label><input type="checkbox" />No sensitive health data is sent to
+any service</label></li>
+<li><label><input type="checkbox" />You can disconnect internet and AI
+still works (verify occasionally)</label></li>
+<li><label><input type="checkbox" />Model files are stored locally, not
+in cloud sync folders</label></li>
+<li><label><input type="checkbox" />You understand what each prompt will
+send to the LLM</label></li>
+<li><label><input type="checkbox" />Have a backup plan if LLM is
+unavailable (manual planning methods)</label></li>
+<li><label><input type="checkbox" />Regularly delete conversation
+history if privacy is a concern</label></li>
+</ul>
+<hr />
+<p><strong>This chapter is a living guide.</strong> Local AI technology
+evolves rapidly, and new models and tools emerge frequently. The
+principles — privacy, offline functionality, energy awareness — remain
+constant while specific model choices and tool versions can adapt.</p>
+<p><em>Copyright (c) 2026 Asdale Dynamics, LLC. This chapter is provided
+under the MIT License included in the LICENSE file.</em></p>
+</body>
+</html>

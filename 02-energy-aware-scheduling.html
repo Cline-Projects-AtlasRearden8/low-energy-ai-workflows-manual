@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02-energy-aware-scheduling</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="energy-aware-scheduling-for-fluctuating-capacity">Energy-Aware
+Scheduling for Fluctuating Capacity</h1>
+<p>This chapter covers the core methodology of energy-aware scheduling —
+a system designed for people whose cognitive energy fluctuates daily or
+even hourly due to chronic illness, ADHD, or other conditions affecting
+executive function.</p>
+<h2
+id="the-fundamental-shift-from-time-based-to-energy-based-planning">The
+Fundamental Shift: From Time-Based to Energy-Based Planning</h2>
+<p>Standard productivity systems are built on the assumption that time
+is the primary constraint. We all have 24 hours in a day, and the goal
+is to use them “efficiently.” But for people with chronic illness and
+ADHD, time is often a poor proxy for what actually matters:
+<strong>available cognitive energy</strong>.</p>
+<p>Energy-aware scheduling makes a fundamental shift:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Conventional Scheduling</th>
+<th>Energy-Aware Scheduling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasks scheduled by deadline or urgency</td>
+<td>Tasks scheduled by current energy level</td>
+</tr>
+<tr>
+<td>To-do list contains all pending items</td>
+<td>To-do list filtered by available energy</td>
+</tr>
+<tr>
+<td>“Completing everything” is the goal</td>
+<td>“Completing what’s possible today” is the goal</td>
+</tr>
+<tr>
+<td>Falling behind feels like personal failure</td>
+<td>Energy depletion is a physiological signal, not a moral failing</td>
+</tr>
+<tr>
+<td>Calendar blocks are fixed in time</td>
+<td>Energy blocks shift based on capacity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spoon-theory-integration">Spoon Theory Integration</h3>
+<p>Spoon theory, originally developed for lupus patients, describes
+limited energy as a finite number of “spoons” per day. Each activity
+consumes one or more spoons. In this system:</p>
+<ul>
+<li><strong>Each day starts with a variable number of spoons</strong>
+(e.g., 5-15 depending on the individual and day)</li>
+<li><strong>Each task consumes a known number of spoons</strong>
+(estimated energy requirement)</li>
+<li><strong>When spoons are gone, no more tasks can be
+started</strong></li>
+<li><strong>Spoons can be “borrowed” from tomorrow at a cost</strong>
+(energy debt, flare-up risk)</li>
+</ul>
+<p>This manual adapts spoon theory into a practical scheduling framework
+without requiring you to literally count spoons.</p>
+<h2 id="energy-level-estimation-methods">Energy Level Estimation
+Methods</h2>
+<p>Before you can schedule energy-awarely, you need a way to estimate
+your current energy level. Here are three methods, choose the one that
+feels least burdensome:</p>
+<h3 id="method-1-the-1-10-scale-simplest">Method 1: The 1-10 Scale
+(Simplest)</h3>
+<p>Each morning (or night before), rate your energy level on a scale of
+1-10: - <strong>1-2</strong>: Crisis/flare-up mode. Essential survival
+tasks only (eating, medication, basic hygiene) - <strong>3-4</strong>:
+Very low. Light cognitive work only. May need frequent rests. -
+<strong>5-6</strong>: Medium. Can handle 1-2 complex tasks or 3-4 simple
+tasks. Requires pacing. - <strong>7-8</strong>: Good energy. Can tackle
+3-4 complex tasks or 5-6 simple tasks. - <strong>9-10</strong>: High
+energy. Can handle complex projects, multiple contexts, vigorous
+activity.</p>
+<h3 id="method-2-physical-symptoms-check-in">Method 2: Physical Symptoms
+Check-in</h3>
+<p>Rate energy based on observable physical markers: - Pain level (0-10
+scale) - Mental fog clarity - Muscle fatigue level - Sleep quality last
+night - Recent exertion (physical or cognitive)</p>
+<h3 id="method-3-the-teaspoon-test">Method 3: The “Teaspoon Test”</h3>
+<p>Before committing to a task, ask: “If I start this now, will I have
+enough energy for my next necessary activity (eating, medication, rest)
+without crashing?” If the answer is no, the task consumes too many
+spoons for your current state.</p>
+<h2 id="designing-your-energy-aware-task-system">Designing Your
+Energy-Aware Task System</h2>
+<p>Once you can estimate energy levels, you need a task system that
+supports energy-aware prioritization. Here’s how to restructure your
+task management:</p>
+<h3 id="task-energy-tags">Task Energy Tags</h3>
+<p>Every task should have an associated energy requirement, estimated on
+the same 1-10 scale or in “spoon” units. When creating tasks,
+estimate:</p>
+<ul>
+<li><strong>Energy 1-2</strong>: Showering, taking medication, replying
+to one simple email</li>
+<li><strong>Energy 3-4</strong>: Paying one bill, sending a few
+messages, a short walk</li>
+<li><strong>Energy 5-6</strong>: Writing one section of a report,
+attending a 30-min meeting, grocery shopping</li>
+<li><strong>Energy 7-8</strong>: Writing a full article, coding for an
+hour, managing complex logistics</li>
+<li><strong>Energy 9-10</strong>: Major project work, teaching,
+intensive cognitive labor</li>
+</ul>
+<h3 id="the-energy-filtered-daily-plan">The Energy-Filtered Daily
+Plan</h3>
+<p>Each day, follow this routine:</p>
+<ol type="1">
+<li><strong>Check your energy level</strong> (using your chosen
+method)</li>
+<li><strong>List all pending tasks</strong> with their energy
+requirements</li>
+<li><strong>Apply the energy filter</strong>: Only select tasks whose
+energy requirement ≤ your current energy level</li>
+<li><strong>Select 1-3 essential tasks</strong> for the day (the
+“must-do” list)</li>
+<li><strong>Optional: Add 1-2 stretch tasks</strong> if energy permits
+after essentials</li>
+<li><strong>Record your energy level</strong> and completed tasks in the
+evening</li>
+</ol>
+<h3 id="deferral-rules">Deferral Rules</h3>
+<p>Tasks that don’t fit today’s energy budget don’t disappear — they’re
+deferred using these principles:</p>
+<ul>
+<li><strong>No shame</strong>: Deferral is not failure; it’s energy
+management</li>
+<li><strong>Explicit deferral</strong>: Move the task to a “later” list
+with a noted energy requirement</li>
+<li><strong>Regular review</strong>: During weekly review, reassess
+whether deferred tasks still matter</li>
+<li><strong>Permission to drop</strong>: Some tasks may no longer be
+relevant; it’s OK to let them go</li>
+</ul>
+<h2 id="weekly-and-monthly-energy-planning">Weekly and Monthly Energy
+Planning</h2>
+<p>Beyond daily scheduling, energy-aware systems benefit from
+larger-scale planning:</p>
+<h3 id="weekly-review-30-minutes-preferably-a-higher-energy-day">Weekly
+Review (30 minutes, preferably a higher-energy day)</h3>
+<ul>
+<li>Review all tasks carried over from previous weeks</li>
+<li>Estimate energy requirements anew (they may have changed)</li>
+<li>Identify tasks that have been deferred 3+ times — reconsider if they
+still matter</li>
+<li>Plan the next week’s essential tasks, spread across energy
+levels</li>
+<li>Note any known low-energy days (appointments, flare-up predictors,
+etc.)</li>
+</ul>
+<h3 id="monthly-pattern-tracking">Monthly Pattern Tracking</h3>
+<p>After 1-3 months, you may notice patterns: - Certain days of the week
+consistently lower energy - Tasks that always require more energy than
+expected - Times of month when energy is typically higher (e.g., after
+rest, before menstruation for some) - Effective strategies that actually
+helped restore energy</p>
+<p>Use this data to: - Adjust your energy estimation accuracy - Plan
+major tasks during high-energy periods - Build realistic expectations
+for low-energy periods - Advocate for accommodations if patterns suggest
+systemic issues</p>
+<h2 id="integrating-local-llms-for-energy-planning">Integrating Local
+LLMs for Energy Planning</h2>
+<p>If you have a local LLM set up (Ollama, text-generation-webui, etc.),
+it can assist with energy-aware planning in these ways:</p>
+<h3 id="energy-level-estimation-prompt">Energy Level Estimation
+Prompt</h3>
+<pre><code>Given these physical and cognitive symptoms: [describe symptoms], 
+and considering I [did/ didn&#39;t] get good sleep last night, 
+and [did/ didn&#39;t] engage in [exertional activity] yesterday, 
+estimate my cognitive energy level today on a 1-10 scale. 
+Also suggest 3 tasks I could realistically accomplish at that energy level.</code></pre>
+<h3 id="task-breakdown-assistance">Task Breakdown Assistance</h3>
+<p>When you have a large task that feels overwhelming:</p>
+<pre><code>I have this large task: [describe task]. Given my current energy level of [X], 
+break this down into the smallest possible sub-tasks that each require energy 
+level [Y or less]. Focus on the next actionable step only.</code></pre>
+<h3 id="evening-reflection-prompt">Evening Reflection Prompt</h3>
+<pre><code>Today I had energy level [X]. I completed [tasks]. I felt [emotion/energy state] 
+afterward. For tomorrow, given similar conditions, suggest a realistic essential task list.</code></pre>
+<p><strong>Important</strong>: All AI assistance runs locally with no
+data leaving your device. Your energy data and task descriptions remain
+on your machine.</p>
+<h2 id="energy-aware-anti-patterns-to-watch">Energy-Aware Anti-Patterns
+to Watch</h2>
+<h3 id="destructive-patterns">Destructive Patterns</h3>
+<ul>
+<li><strong>Pre-crash overproductivity</strong>: “I have good energy
+today, so I’ll do ALL THE THINGS,” followed by a crash that sets back
+progress for days.</li>
+<li><strong>Energy guessing without checking</strong>: Assuming you know
+your energy level without actually estimating, leading to repeated
+overcommitment.</li>
+<li><strong>Comparing to past “normal”</strong>: Planning tasks based on
+energy levels you had before illness, leading to chronic guilt and
+disappointment.</li>
+<li><strong>The “one big thing” trap</strong>: Believing that completing
+one major task per day is insufficient, when for energy-aware systems,
+one major task is a significant achievement.</li>
+<li><strong>Energy denial</strong>: Refusing to adjust plans when energy
+levels are lower than expected, leading to frustration and shame.</li>
+</ul>
+<h3 id="constructive-alternatives">Constructive Alternatives</h3>
+<ul>
+<li><strong>Pacing over peaking</strong>: Spread cognitive load across
+days rather than maxing out in one day.</li>
+<li><strong>Check-then-plan</strong>: Always estimate energy before
+planning, not after.</li>
+<li><strong>Present-self respect</strong>: Honor your current energy
+level rather than wishing for different levels.</li>
+<li><strong>Micro-accomplishments</strong>: Value small completions
+highly; they add up over time without the cost of overreaching.</li>
+</ul>
+<h2 id="troubleshooting-energy-estimation">Troubleshooting Energy
+Estimation</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>If you consistently estimate …</th>
+<th>Try this adjustment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Higher than actual energy</td>
+<td>Add 1-2 points to your estimate before planning</td>
+</tr>
+<tr>
+<td>Lower than actual energy</td>
+<td>Subtract 1 point if you’ve been overly cautious for 2+ weeks</td>
+</tr>
+<tr>
+<td>Inconsistent across days</td>
+<td>Track both estimated and actual energy for 2 weeks to find your
+calibration pattern</td>
+</tr>
+<tr>
+<td>Unrelated to how I feel</td>
+<td>Check if physical symptoms (pain, sleep, medication timing) are
+factored in</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-steps-ai-assisted-productivity">Next Steps: AI-Assisted
+Productivity</h2>
+<p>Now that you have energy-aware scheduling fundamentals, the next
+chapter covers setting up AI-assisted productivity tools that run
+locally and respect your energy and privacy. This includes configuring
+local LLMs, AI agents, and automation that work with your energy-aware
+task system.</p>
+<p><strong>Quick start checklist:</strong> - [ ] Established your energy
+level estimation method (1-10 scale, physical symptoms, or teaspoon
+test) - [ ] Added energy requirements to your tasks (1-10 scale) - [ ]
+Implemented the energy-filtered daily planning routine - [ ] Set up
+weekly review process for deferred tasks - [ ] Noticed and recorded
+energy patterns over 2+ weeks - [ ] Understood and avoided common
+energy-aware anti-patterns</p>
+</body>
+</html>
